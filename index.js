@@ -29,7 +29,7 @@ import express from 'express'
  app.get('/teas/:id',(req,res)=>{
     const tea =teaData.find(t=>t.id===parseInt(req.params.id))
     if(!tea){
-        res.status(404).send("Tea not found")
+      return  res.status(404).send("Tea not found")
     }
     res.status(201).send(tea)
  })
@@ -37,7 +37,7 @@ import express from 'express'
  app.put("/teas/:id", (req, res) => {
    const tea = teaData.find((t) => t.id === parseInt(req.params.id));
    if (!tea) {
-     res.status(404).send("Tea not found");
+    return res.status(404).send("Tea not found");
    }
    const{name,price}=req.body
    tea.name=name
@@ -49,7 +49,7 @@ import express from 'express'
  app.delete("/teas/:id",(req,res)=>{
    const index=teaData.findIndex(t=>t.id===parseInt(req.params.id))
    if(index===-1){
-      res.status(400).send("Tea not found")
+    return  res.status(400).send("Tea not found")
    }
    teaData.splice(index,1);
    res.status(201).send("Tea deleted succussuflly")
