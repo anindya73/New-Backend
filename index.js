@@ -1,0 +1,59 @@
+import express from 'express'
+ const app=express()
+ const port=3000
+ app.get("/",(req,res)=>{
+    res.send("Hello from  ani")
+ })
+ app.get("/ice-tea", (req, res) => {
+   res.send("would you like to have ice tea");
+ });
+
+ app.get("/twitter", (req, res) => {
+   res.send("Hey this is my x handle-ani73");
+ });
+//create tea
+ app.use(express.json())
+ let teaData=[]
+ let nextId=1
+ app.post('/teas',(req,res)=>{
+    const {name,price}=req.body
+    const newTea={id:nextId++,name,price}
+    teaData.push(newTea)
+    res.status(201).send(newTea)
+ })
+// respond all tea
+ app.get('/teas',(req,res)=>{
+    res.status(201).send(teaData)
+ })
+// respond specific tea by id
+ app.get('/teas/:id',(req,res)=>{
+    const tea =teaData.find(t=>t.id===parseInt(req.params.id))
+    if(!tea){
+        res.status(404).send("Tea not found")
+    }
+    res.status(201).send(tea)
+ })
+ //update
+ app.put("/teas/:id", (req, res) => {
+   const tea = teaData.find((t) => t.id === parseInt(req.params.id));
+   if (!tea) {
+     res.status(404).send("Tea not found");
+   }
+   const{name,price}=req.body
+   tea.name=name
+   tea.price=price
+   res.status(200).send(tea)
+ });
+
+ //delete
+ app.delete("/teas/:id",(req,res)=>{
+   const index=teaData.findIndex(t=>t.id===parseInt(req.params.id))
+   if(index===-1){
+      res.status(400).send("Tea not found")
+   }
+   teaData.splice(index,1);
+   res.status(201).send("Tea deleted succussuflly")
+ })
+ app.listen(port,()=>{
+    console.log(`server is listening to the port:${port}`)
+ })
