@@ -20,7 +20,6 @@ app.use(
     },
   }),
 );
-const a=10
  app.get("/",(req,res)=>{
     res.send("Hello from  ani")
  })
